@@ -1,0 +1,49 @@
+using System.Data;
+using Dapper;
+using Db2Api.Application;
+using Db2Api.Core;
+using Npgsql;
+
+public class PostgreSqlSchemaDiscoveryService : ISchemaDiscoveryService
+{
+    private readonly IDbConnection _connection;
+
+    public PostgreSqlSchemaDiscoveryService(IDbConnection connection)
+    {
+        _connection = connection;
+    }
+
+    public async Task<IEnumerable<TableInfo>> GetTablesAsync()
+    {
+        const string query = @"
+            SELECT TABLE_SCHEMA AS Schema, TABLE_NAME AS TableName
+            FROM INFORMATION_SCHEMA.TABLES
+            WHERE TABLE_TYPE = 'BASE TABLE'
+              AND TABLE_SCHEMA NOT IN ('pg_catalog', 'information_schema')";
+        
+        return await _connection.QueryAsync<TableInfo>(query);
+    }
+
+    public async Task<IEnumerable<ColumnInfo>> GetColumnsAsync(string schema, string tableName)
+    {
+        const string query = @"
+            SELECT 
+                c.COLUMN_NAME AS ColumnName,
+                c.DATA_TYPE AS DataType,
+                (CASE WHEN c.IS_NULLABLE = 'YES' THEN 1 ELSE 0 END) AS IsNullable,
+                CASE WHEN kcu.COLUMN_NAME IS NOT NULL THEN 1 ELSE 0 END AS IsPrimaryKey,
+                CASE WHEN c.column_default LIKE 'nextval%' THEN 1 ELSE 0 END AS IsAutoIncrement,
+                c.CHARACTER_MAXIMUM_LENGTH AS MaxLength,
+                c.NUMERIC_PRECISION AS NumericPrecision,
+                c.NUMERIC_SCALE AS NumericScale,
+                c.COLUMN_DEFAULT AS DefaultValue
+            FROM INFORMATION_SCHEMA.COLUMNS c
+            LEFT JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE kcu
+                ON c.TABLE_SCHEMA = kcu.TABLE_SCHEMA
+                AND c.TABLE_NAME = kcu.TABLE_NAME
+                AND c.COLUMN_NAME = kcu.COLUMN_NAME
+            WHERE c.TABLE_SCHEMA = @Schema AND c.TABLE_NAME = @TableName";
+
+        return await _connection.QueryAsync<ColumnInfo>(query, new { Schema = schema, TableName = tableName });
+    }
+}

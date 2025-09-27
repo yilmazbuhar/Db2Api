@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Db2Api.API</name>
+    </assembly>
+    <members>
+        <member name="M:db2api.API.ProductController.Get(System.Guid)">
+            <summary>
+            Get Product
+            </summary>
+            <remarks>Get Product By Id</remarks>
+            <param name="id">Sample Id</param>
+            <returns></returns>
+        </member>
+        <member name="M:db2api.API.ProductController.Get">
+            <summary>
+            Get all products
+            </summary>
+            <remarks>Get all products with any filter</remarks>
+            <returns></returns>
+        </member>
+        <member name="M:db2api.API.ProductController.Post(Db2Api.Application.AddProductCommand)">
+            <summary>
+            Save Product
+            </summary>
+            <remarks>Save product data</remarks>
+            <param name="name">Name value of sample data</param>
+            <returns></returns>
+        </member>
+        <member name="M:db2api.API.ProductController.Put(Db2Api.Application.UpdateProductPriceCommand)">
+            <summary>
+            Save Product
+            </summary>
+            <remarks>Save product data</remarks>
+            <param name="name">Name value of sample data</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

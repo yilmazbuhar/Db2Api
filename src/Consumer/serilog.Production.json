@@ -1,0 +1,24 @@
+{
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Error",
+      "Override": {
+        "Microsoft.EntityFrameworkCore.Database.Command": "Warning",
+        "Microsoft.EntityFrameworkCore.Database.Connection": "Warning"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "logs/log.log",
+          "formatter": "Serilog.Formatting.Json.JsonFormatter, Serilog",
+          "rollOnFileSizeLimit": true,
+          "fileSizeLimitBytes": 10000000,
+          "retainedFileCountLimit": 50,
+          "rollingInterval": "Hour"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Db2Api.Application</name>
+    </assembly>
+    <members>
+        <member name="T:Db2Api.Application.SelectColumnsByTableQuery">
+            <summary>
+            Get database table list request
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="M:Db2Api.Application.SelectColumnsByTableQuery.#ctor(System.String,System.String)">
+            <summary>
+            Get database table list request
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="T:Db2Api.Application.SelectColumnsByTableQueryHandler">
+            <summary>
+            Get database table list
+            </summary>
+        </member>
+        <member name="T:Db2Api.Application.SelectTablesQuery">
+            <summary>
+            Get database table list request
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="T:Db2Api.Application.SelectTablesQueryHandler">
+            <summary>
+            Get database table list
+            </summary>
+        </member>
+        <member name="T:Db2Api.Application.AddProductCommand">
+            <summary>
+            Save Product Model
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.AddProductCommand.ProductName">
+            <summary>
+            Product Name
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.AddProductCommand.Tags">
+            <summary>
+            Products tags, comma seperated
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.AddProductCommand.Description">
+            <summary>
+            Product html description
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.AddProductCommand.Price">
+            <summary>
+            Product price
+            </summary>
+        </member>
+        <member name="T:Db2Api.Application.AddProductCommandHandler">
+            <summary>
+            Save tour to db
+            </summary>
+        </member>
+        <member name="T:Db2Api.Application.SelectProductByIdQuery">
+            <summary>
+            Get sample data by id request
+            </summary>
+            <remarks></remarks>
+            <param name="id">Sample Id</param>
+        </member>
+        <member name="M:Db2Api.Application.SelectProductByIdQuery.#ctor(System.Guid)">
+            <summary>
+            Get sample data by id request
+            </summary>
+            <remarks></remarks>
+            <param name="id">Sample Id</param>
+        </member>
+        <member name="P:Db2Api.Application.SelectProductByIdQuery.id">
+            <summary>Sample Id</summary>
+        </member>
+        <member name="T:Db2Api.Application.SelectProductsHandler">
+            <summary>
+            Select tour by id request handler
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.ProductDto.ProductName">
+            <summary>
+            Speficies product name
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.ProductDto.Tags">
+            <summary>
+            Tags
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.ProductDto.Description">
+            <summary>
+            Product description
+            </summary>
+        </member>
+        <member name="P:Db2Api.Application.ProductDto.Price">
+            <summary>
+            Product Price
+            </summary>
+        </member>
+    </members>
+</doc>
